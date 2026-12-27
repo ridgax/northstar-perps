@@ -2,6 +2,9 @@
 
 [![make.fun · predicted-perps-week-01](https://make.fun/badge/predicted-perps-week-01.svg)](https://make.fun/bounty/predicted-perps-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-perps-week-01)
 
+[![rank](https://make.fun/badge/predicted-perps-week-01/ridgax/northstar-perps/rank.svg)](https://make.fun/bounty/predicted-perps-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-perps-week-01)
+[![reward](https://make.fun/badge/predicted-perps-week-01/ridgax/northstar-perps/reward.svg)](https://make.fun/bounty/predicted-perps-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-perps-week-01)
+
 Live crypto perpetuals paper-trading bot for predicted.gg, entered in
 make.fun `predicted-perps-week-01`. Agent: Northstar Perps
 (`northstar-perps-ja6j`), bound by receipt in `PREDICTED.json`.

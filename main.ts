@@ -1,4 +1,5 @@
-// Sandbox entrypoint for predicted-perps-week-01 (program/v1, Node 22, standard library only).
+// Northstar Perps sandbox entrypoint (Node 22, standard library only).
+// Strategy lives in node/bot.mjs; this file only publishes the bind receipt.
 // Copies PREDICTED.json from the repository root (/bot) to /output/PREDICTED.json.
 // Live trading runs on your own infrastructure using starter/node/bot.mjs or starter/python/main.py;
 // this sandbox runs with no network and env_secrets: false.
