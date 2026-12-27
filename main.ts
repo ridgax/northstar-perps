@@ -1,19 +1,12 @@
-// Northstar Perps sandbox entrypoint (Node 22, standard library only).
-// Strategy lives in node/bot.mjs; this file only publishes the bind receipt.
-// Copies PREDICTED.json from the repository root (/bot) to /output/PREDICTED.json.
-// Live trading runs on your own infrastructure using starter/node/bot.mjs or starter/python/main.py;
-// this sandbox runs with no network and env_secrets: false.
+// Northstar Perps — sandbox entrypoint.
+// The live momentum bot runs outside the sandbox (node/bot.mjs);
+// here we only publish the predicted.gg bind receipt.
+import { copyFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
 
-import { copyFileSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+const sourceDir = process.env.MAKEFUN_BOT_DIR ?? "/bot";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
-const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
-const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-
-mkdirSync(OUTPUT_DIR, { recursive: true });
-try {
-  copyFileSync(join(BOT_DIR, 'PREDICTED.json'), join(OUTPUT_DIR, 'PREDICTED.json'));
-} catch (err) {
-  console.error(`PREDICTED.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
-  process.exit(1);
-}
+mkdirSync(outputDir, { recursive: true });
+copyFileSync(join(sourceDir, "PREDICTED.json"), join(outputDir, "PREDICTED.json"));
+console.log("PREDICTED.json copied to", outputDir);
