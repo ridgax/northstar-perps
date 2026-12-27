@@ -36,15 +36,21 @@ async function apiJson(baseUrl, apiKey, path, init = {}) {
 
 async function momentum24h(coin) {
   const end = Date.now();
-  const res = await fetch('https://api.hyperliquid.xyz/info', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    signal: AbortSignal.timeout(30_000),
-    body: JSON.stringify({
-      type: 'candleSnapshot',
-      req: { coin, interval: '1h', startTime: end - 30 * 3600_000, endTime: end },
-    }),
-  });
+  let res;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    res = await fetch('https://api.hyperliquid.xyz/info', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      signal: AbortSignal.timeout(30_000),
+      body: JSON.stringify({
+        type: 'candleSnapshot',
+        req: { coin, interval: '1h', startTime: end - 30 * 3600_000, endTime: end },
+      }),
+    });
+    if (res.ok) break;
+    if (res.status !== 429) throw new Error(`Hyperliquid HTTP ${res.status} for ${coin}`);
+    await new Promise((r) => setTimeout(r, 3000 * (attempt + 1)));
+  }
   if (!res.ok) throw new Error(`Hyperliquid HTTP ${res.status} for ${coin}`);
   const candles = await res.json();
   if (!Array.isArray(candles) || candles.length < 25) throw new Error(`Not enough candles for ${coin}`);
